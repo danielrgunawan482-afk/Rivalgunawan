@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio Daniel Rivaldus Gunawan</title>
+  <style>
+    /* Global Styles */
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: #f4f7f6; /* Warna latar belakang lebih lembut */
+      color: #333;
+      line-height: 1.6;
+    }
+    /* Utility Class */
+    .container {
+      max-width: 1100px;
+      margin: auto;
+      padding: 0 20px;
+    }
+    /* Navbar Styles */
+    nav {
+      background: #4a90e2;
+      padding: 10px 0;
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+    }
+    nav .nav-content {
+      display: flex;
+      justify-content: flex-end; /* Posisikan menu ke kanan */
+      align-items: center;
+    }
+    nav ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      text-align: right;
+    }
+    nav ul li {
+      display: inline;
+      margin-left: 25px; /* Spasi antar item menu */
+    }
+    nav ul li a {
+      color: white;
+      text-decoration: none;
+      font-size: 17px;
+      padding: 10px 15px;
+      border-radius: 5px;
+      transition: background 0.3s;
+      font-weight: 500;
+    }
+    nav ul li a:hover {
+      background: rgba(255, 255, 255, 0.2);
+    }
+    /* Hamburger Menu Button (Hidden on Desktop) */
+    .menu-toggle {
+      display: none;
+      cursor: pointer;
+      padding: 10px;
+      position: absolute; /* Posisikan di pojok kanan atas mobile */
+      right: 20px;
+      top: 10px;
+    }
+    .menu-toggle .bar {
+      display: block;
+      width: 25px;
+      height: 3px;
+      margin: 5px auto;
+      background-color: white;
+      transition: all 0.3s ease-in-out;
+    }
+    /* Header Styles */
+    header {
+      background: #4a90e2;
+      padding: 80px 20px; /* Padding lebih besar untuk kesan lebih baik */
+      text-align: center;
+      color: white;
+    }
+    header h1 {
+      margin: 0;
+      font-size: 48px;
+      font-weight: 700;
+    }
+    header p {
+      margin: 10px 0 0;
+      font-size: 20px;
+      opacity: 0.9;
+    }
+    /* Section Styles */
+    .section-title {
+      font-size: 32px;
+      margin-top: 50px;
+      margin-bottom: 20px;
+      border-left: 6px solid #4a90e2;
+      padding-left: 15px;
+      color: #2c3e50;
+    }
+    .about, .latihan, .galeri, .contact {
+      margin-top: 20px;
+      background: white;
+      padding: 30px;
+      border-radius: 12px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.08); /* Bayangan lebih halus */
+    }
+    /* Grid Layouts */
+    .projects-grid, .galeri-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Min size sedikit diperbesar */
+      gap: 30px;
+    }
+    .project-card, .galeri-card {
+      background: #ecf0f1; /* Warna kartu lebih terang */
+      padding: 20px;
+      border-radius: 8px;
+      text-align: center;
+      transition: transform 0.3s, box-shadow 0.3s;
+    }
+    .project-card:hover, .galeri-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+    }
+    .project-card h3, .galeri-card h3 {
+      margin-top: 0;
+      color: #34495e;
+    }
+    .galeri-card img {
+      width: 100%;
+      height: 200px; /* Tinggi gambar ditingkatkan */
+      object-fit: cover;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .project-card a {
+      color: #4a90e2;
+      text-decoration: none;
+      font-weight: bold;
+      display: inline-block;
+      margin-top: 10px;
+    }
+    .project-card a:hover {
+      text-decoration: underline;
+      color: #357abd;
+    }
+    /* Form Styles */
+    .contact form {
+      display: flex;
+      flex-direction: column;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    .contact label {
+      margin-top: 15px;
+      font-weight: 600;
+      color: #34495e;
+    }
+    .contact input, .contact textarea {
+      padding: 12px;
+      margin-top: 8px;
+      border: 1px solid #bdc3c7;
+      border-radius: 6px;
+      font-size: 16px;
+      transition: border-color 0.3s, box-shadow 0.3s;
+    }
+    .contact input:focus, .contact textarea:focus {
+        border-color: #4a90e2;
+        box-shadow: 0 0 5px rgba(74, 144, 226, 0.5);
+        outline: none;
+    }
+    .contact textarea {
+      resize: vertical;
+      min-height: 120px;
+    }
+    .contact button {
+      margin-top: 25px;
+      padding: 12px;
+      background: #4a90e2;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      font-size: 17px;
+      cursor: pointer;
+      font-weight: bold;
+      transition: background 0.3s, transform 0.1s;
+    }
+    .contact button:hover {
+      background: #357abd;
+    }
+    .contact button:active {
+        transform: scale(0.99);
+    }
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 25px;
+      background: #4a90e2;
+      color: white;
+      margin-top: 50px;
+    }
+    /* --- Media Queries for Mobile Responsiveness --- */
+    @media (max-width: 768px) {
+      /* Navbar Mobile */
+      nav .nav-content {
+        justify-content: space-between;
+        padding: 0 10px;
+      }
+      nav ul {
+        display: none; /* Sembunyikan menu di mobile secara default */
+        position: absolute;
+        top: 60px; /* Turunkan di bawah navbar */
+        left: 0;
+        width: 100%;
+        background: #357abd; /* Latar belakang menu mobile */
+        text-align: center;
+        padding: 10px 0;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+      }
+      nav ul.active {
+        display: block; /* Tampilkan menu saat 'active' class ditambahkan oleh JS */
+      }
+      nav ul li {
+        display: block; /* Buat item menu menjadi blok */
+        margin: 0;
+      }
+      nav ul li a {
+        display: block;
+        padding: 15px 20px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      nav ul li:last-child a {
+        border-bottom: none;
+      }
+      .menu-toggle {
+        display: block; /* Tampilkan tombol hamburger di mobile */
+      }
+      /* Hamburger X Animation */
+      .menu-toggle.active .bar:nth-child(2) {
+        opacity: 0;
+      }
+      .menu-toggle.active .bar:nth-child(1) {
+        transform: translateY(8px) rotate(45deg);
+      }
+      .menu-toggle.active .bar:nth-child(3) {
+        transform: translateY(-8px) rotate(-45deg);
+      }
+      /* Header Mobile */
+      header {
+        padding: 60px 20px;
+      }
+      header h1 {
+        font-size: 36px;
+      }
+      header p {
+        font-size: 16px;
+      }
+      .section-title {
+        font-size: 24px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <nav>
+    <div class="nav-content container">
+        <div class="menu-toggle" id="mobile-menu">
+            <span class="bar"></span>
+            <span class="bar"></span>
+            <span class="bar"></span>
+        </div>
+        <ul id="nav-list">
+          <li><a href="#home">Home</a></li>
+          <li><a href="#tentang">Tentang</a></li>
+          <li><a href="#latihan">Latihan</a></li>
+          <li><a href="#galeri">Galeri</a></li>
+          <li><a href="#kontak">Kontak</a></li>
+        </ul>
+    </div>
+  </nav>
+
+  <header id="home">
+    <div class="container">
+        <h1>Daniel Rivaldus Gunawan</h1>
+        <p>Pengembang Web | Desainer | Kreatif</p>
+    </div>
+  </header>
+
+  <div class="container">
+    <h2 class="section-title" id="tentang">Tentang Saya</h2>
+    <div class="about">
+      <p>Halo! Saya adalah seorang pengembang web yang berpengalaman dalam membuat website modern, responsif, dan berkualitas tinggi. Saya senang bekerja pada proyek desain maupun pengembangan web.</p>
+    </div>
+
+    <h2 class="section-title" id="galeri">Galeri</h2>
+    <div class="galeri">
+      <div class="galeri-grid">
+        <div class="galeri-card">
+          <img src="img/falll.JPG" alt="Gambar Random 1">
+          <h3>Gambar 1</h3>
+          <p>Deskripsi gambar acak.</p>
+        </div>
+        <div class="galeri-card">
+          <img src="img/gunawan.jpg" alt="Gambar Random 2">
+          <h3>Gambar 2</h3>
+          <p>Deskripsi gambar acak.</p>
+        </div>
+        <div class="galeri-card">
+          <img src="img/rifal.JPG" alt="Gambar Random 3">
+          <h3>Gambar 3</h3>
+          <p>Deskripsi gambar acak.</p>
+        </div>
+        <div class="galeri-card">
+          <img src="img/rival.JPG" alt="Gambar Random 4">
+          <h3>Gambar 4</h3>
+          <p>Deskripsi gambar acak.</p>
+        </div>
+      </div>
+    </div>
+
+    <h2 class="section-title" id="latihan">Latihan</h2>
+    <div class="latihan">
+      <div class="projects-grid">
+        <div class="project-card">
+          <h3>Latihan 2</h3>
+          <p>Deskripsi singkat tentang latihan yang pernah Anda buat.</p>
+          <a href="https://github.com/danielrgunawan482-afk/pertemuan-2" target="_blank">Lihat di Github</a>
+        </div>
+        <div class="project-card">
+          <h3>Latihan 3</h3>
+          <p>Deskripsi singkat tentang latihan lainnya.</p>
+          <a href="https://github.com/danielrgunawan482-afk/Pertemuan-3" target="_blank">Lihat di Github</a>
+        </div>
+        <div class="project-card">
+          <h3>Latihan 4</h3>
+          <p>Deskripsi singkat latihan.</p>
+          <a href="https://github.com/danielrgunawan482-afk/pertemuan-4" target="_blank">Lihat di Github</a>
+        </div>
+        <div class="project-card">
+          <h3>Latihan 5</h3>
+          <p>Deskripsi singkat latihan.</p>
+          <a href="https://github.com/danielrgunawan482-afk/pertemuan-5" target="_blank">Lihat di Github</a>
+        </div>
+        <div class="project-card">
+          <h3>Latihan 6</h3>
+          <p>Deskripsi singkat latihan.</p>
+          <a href="https://github.com/danielrgunawan482-afk/pertemuan-6" target="_blank">Lihat di Github</a>
+        </div>
+        <div class="project-card">
+          <h3>Latihan 7</h3>
+          <p>Deskripsi singkat latihan.</p>
+          <a href="https://github.com/danielrgunawan482-afk/pertemuan-7" target="_blank">Lihat di Github</a>
+        </div>
+        <div class="project-card">
+          <h3>Latihan 8</h3>
+          <p>Deskripsi singkat latihan.</p>
+          <a href="https://github.com/danielrgunawan482-afk/pertemuan8" target="_blank">Lihat di Github</a>
+        </div>
+        <div class="project-card">
+          <h3>Latihan 10</h3>
+          <p>Deskripsi singkat latihan.</p>
+          <a href="https://github.com/danielrgunawan482-afk/pertemuan-10" target="_blank">Lihat di Github</a>
+        </div>
+        <div class="project-card">
+          <h3>Latihan 11</h3>
+          <p>Deskripsi singkat latihan.</p>
+          <a href="https://github.com/danielrgunawan482-afk/PERTEMUAN-11" target="_blank">Lihat di Github</a>
+        </div>
+        <div class="project-card">
+          <h3>Latihan 12</h3>
+          <p>Deskripsi singkat latihan.</p>
+          <a href="https://github.com/danielrgunawan482-afk/pertemuan12" target="_blank">Lihat di Github</a>
+        </div>
+        <div class="project-card">
+          <h3>Latihan 13</h3>
+          <p>Deskripsi singkat latihan.</p>
+          <a href="https://github.com/danielrgunawan482-afk/pertemuan-13" target="_blank">Lihat di Github</a>
+        </div>
+        <div class="project-card">
+          <h3>Latihan 14</h3>
+          <p>Deskripsi singkat latihan.</p>
+          <a href="https://github.com/danielrgunawan482-afk/pertemuan-14" target="_blank">Lihat di Github</a>
+        </div>
+        <div class="project-card">
+          <h3>Latihan 16</h3>
+          <p>Deskripsi singkat latihan.</p>
+          <a href="https://github.com/danielrgunawan482-afk/pertemuan-16" target="_blank">Lihat di Github</a>
+        </div>
+      </div>
+    <div class="contact">
+      <h2 class="section-title" id="kontak">Kontak</h2>
+<div class="contact">
+  <form action="https://formspree.io/f/xvgyrzey" method="POST">
+    <label for="nama">Nama:</label>
+    <input type="text" id="nama" name="nama" required>
+
+    <label for="email">Email:</label>
+    <input type="email" id="email" name="_replyto" required>
+    <label for="pesan">Pesan:</label>
+    <textarea id="pesan" name="pesan" required></textarea>
+
+    <button type="submit">Kirim Pesan</button>
+  </form>
+</div>
+
+  <footer>
+    <p>© 2025 Daniel Rivaldus Gunawan Portfolio</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function () {
+      const menuToggle = document.getElementById('mobile-menu');
+      const navList = document.getElementById('nav-list');
+      const navLinks = navList.querySelectorAll('a');
+
+      // Fungsi untuk menutup/membuka menu
+      function toggleMenu() {
+        navList.classList.toggle('active');
+        menuToggle.classList.toggle('active');
+      }
+
+      // Toggle menu saat tombol hamburger diklik
+      menuToggle.addEventListener('click', toggleMenu);
+
+      // Tutup menu setelah link diklik (agar tampilan mobile kembali normal)
+      navLinks.forEach(link => {
+        link.addEventListener('click', function() {
+          if (navList.classList.contains('active')) {
+            toggleMenu();
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>

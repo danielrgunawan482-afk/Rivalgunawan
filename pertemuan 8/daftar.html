@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Membuat Form Registrasi</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f4f4f4; 
+        }
+        .container {
+            width: 500px;
+            margin: 0 auto;
+            background-color: white;
+            padding: 20px;
+            border: 1px solid #ccc; 
+        }
+        h1 {
+            text-align: center;
+            border-bottom: 2px solid #cccccc;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+        }
+        .form-group {
+            display: flex;
+            margin-bottom: 10px;
+            align-items: center; 
+        }
+        .form-group label {
+            width: 120px; 
+            text-align: left;
+            padding-right: 10px;
+        }
+        .form-group input[type="text"],
+        .form-group select {
+            flex-grow: 1; 
+            padding: 5px;
+            border: 1px solid #ccc;
+        }
+        .date-input-group input[type="text"] {
+            width: 50px; 
+            margin-right: 5px;
+            text-align: center;
+        }
+        .radio-group, .checkbox-group {
+            display: flex;
+            align-items: center;
+            flex-grow: 1;
+        }
+        .radio-group input, .checkbox-group input {
+            margin-right: 5px;
+            margin-left: 15px; 
+        }
+        .radio-group label, .checkbox-group label {
+            width: auto;
+            margin-right: 20px;
+        }
+        .actions {
+            text-align: left;
+            margin-top: 20px;
+            padding-left: 120px; 
+        }
+        .actions button {
+            padding: 8px 15px;
+            margin-right: 10px;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1 font color="blue">Free Registration</h1>
+
+    <form action="#" method="POST">
+
+        <div class="form-group">
+            <label for="nama">Nama</label>
+            <input type="text" id="nama" name="nama" size="40">
+        </div>
+
+        <div class="form-group">
+            <label for="tgl_lahir">Tgl Lahir</label>
+            <div class="date-input-group">
+                <input type="text" name="tgl" placeholder=""> /
+                <input type="text" name="bln" placeholder=""> /
+                <input type="text" name="thn" placeholder="">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="alamat">Alamat</label>
+            <input type="text" id="alamat" name="alamat">
+        </div>
+
+        <div class="form-group">
+            <label for="kota">Kota</label>
+            <input type="text" id="kota" name="kota">
+        </div>
+
+        <div class="form-group">
+            <label for="pekerjaan">Pekerjaan</label>
+            <select id="pekerjaan" name="pekerjaan">
+                <option value="tani" selected>Tani</option>
+                <option value="karyawan">Karyawan</option>
+                <option value="mahasiswa">Mahasiswa</option>
+                <option value="lainnya">Lainnya</option>
+            </select>
+        </div>
+
+        <div class="form-group">
+            <label>Jenis</label>
+            <div class="radio-group">
+                <input type="radio" id="laki" name="kelamin" value="Laki-Laki" checked>
+                <label for="laki">Laki-Laki</label>
+
+                <input type="radio" id="perempuan" name="kelamin" value="Perempuan">
+                <label for="perempuan">Perempuan</label>
+            </div>
+        </div>
+
+        <div class="form-group" style="align-items: flex-start;"> <label>Hobby</label>
+            <div class="checkbox-group" style="flex-direction: column; align-items: flex-start;">
+                
+                <div>
+                    <input type="checkbox" id="reading" name="hobby[]" value="Reading">
+                    <label for="reading">Reading</label>
+                </div>
+
+                <div>
+                    <input type="checkbox" id="sport" name="hobby[]" value="Sport">
+                    <label for="sport">Sport</label>
+                </div>
+
+                <div>
+                    <input type="checkbox" id="singing" name="hobby[]" value="Singing">
+                    <label for="singing">Singing</label>
+                </div>
+
+                <div>
+                    <input type="checkbox" id="traveling" name="hobby[]" value="Traveling">
+                    <label for="traveling">Traveling</label>
+                </div>
+            </div>
+        </div>
+
+        <div class="actions">
+            <button type="submit">Kirim</button>
+            <button type="reset">Cancel</button>
+        </div>
+
+    </form>
+</div>
+
+</body>
+</html>
