@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Sistem Absensi Mahasiswa</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #e6f3ff;
+        }
+        .container {
+            width: 600px;
+            margin: auto;
+            background: rgb(221, 31, 31);
+            padding: 20px;
+            margin-top: 30px;
+            border-radius: 8px;
+        }
+        h2 {
+            text-align: center;
+        }
+        input, select, button {
+            width: 100%;
+            padding: 8px;
+            margin: 5px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        table, th, td {
+            border: 1px solid #aaa;
+        }
+        th, td {
+            padding: 8px;
+            text-align: center;
+        }
+        button {
+            background: #d2e6fc;
+            color: white;
+            border: none;
+            cursor: pointer;
+        }
+        button:hover {
+            background: #0056b3;
+        }
+        .hapus {
+            background: red;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Sistem Absensi Mahasiswa</h2>
+
+    <input type="text" id="nim" placeholder="NIM">
+    <input type="text" id="nama" placeholder="Nama Mahasiswa">
+    
+    <select id="status">
+        <option value="Hadir">Hadir</option>
+        <option value="Izin">Izin</option>
+        <option value="Sakit">Sakit</option>
+        <option value="Alfa">Alfa</option>
+    </select>
+
+    <button onclick="simpanAbsen()">Absen</button>
+
+    <table>
+        <thead>
+            <tr>
+                <th>NIM</th>
+                <th>Nama</th>
+                <th>Tanggal</th>
+                <th>Status</th>
+                <th>Aksi</th>
+            </tr>
+        </thead>
+        <tbody id="dataAbsen"></tbody>
+    </table>
+</div>
+
+<script>
+    let absensi = JSON.parse(localStorage.getItem("absensi")) || [];
+
+    function simpanAbsen() {
+        let nim = document.getElementById("nim").value;
+        let nama = document.getElementById("nama").value;
+        let status = document.getElementById("status").value;
+        let tanggal = new Date().toLocaleDateString();
+
+        if (nim === "" || nama === "") {
+            alert("NIM dan Nama harus diisi!");
+            return;
+        }
+
+        absensi.push({ nim, nama, tanggal, status });
+        localStorage.setItem("absensi", JSON.stringify(absensi));
+
+        document.getElementById("nim").value = "";
+        document.getElementById("nama").value = "";
+
+        tampilkanAbsen();
+    }
+
+    function tampilkanAbsen() {
+        let tabel = document.getElementById("dataAbsen");
+        tabel.innerHTML = "";
+
+        absensi.forEach((data, index) => {
+            tabel.innerHTML += `
+                <tr>
+                    <td>${data.nim}</td>
+                    <td>${data.nama}</td>
+                    <td>${data.tanggal}</td>
+                    <td>${data.status}</td>
+                    <td><button class="hapus" onclick="hapusAbsen(${index})">Hapus</button></td>
+                </tr>
+            `;
+        });
+    }
+
+    function hapusAbsen(index) {
+        absensi.splice(index, 1);
+        localStorage.setItem("absensi", JSON.stringify(absensi));
+        tampilkanAbsen();
+    }
+
+    tampilkanAbsen();
+</script>
+
+</body>
+</html>
